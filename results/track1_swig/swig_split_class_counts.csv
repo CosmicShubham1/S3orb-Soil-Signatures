@@ -1,0 +1,21 @@
+group,texture_label,test,train
+1-D,clay,51,85
+1-D,clay loam,32,96
+1-D,loam,28,53
+1-D,loamy sand,6,15
+1-D,sand,0,8
+1-D,sandy clay loam,10,24
+1-D,sandy loam,26,57
+1-D,silt loam,15,82
+1-D,silty clay,7,18
+1-D,silty clay loam,3,22
+3-D,clay,21,45
+3-D,clay loam,15,260
+3-D,loam,28,254
+3-D,loamy sand,11,36
+3-D,sand,9,46
+3-D,sandy clay loam,6,142
+3-D,sandy loam,23,288
+3-D,silt loam,20,233
+3-D,silty clay,42,27
+3-D,silty clay loam,56,139

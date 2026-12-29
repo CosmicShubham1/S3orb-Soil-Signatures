@@ -1,0 +1,21 @@
+group,target,model,featureset,fold,n_train,n_eval,n_parameters,epochs,train_seconds,device,hardware,torch
+1-D,texture_label,cnn,b,test,343,170,23882,100,12.13,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,texture_label,cnn,c,test,343,170,23922,100,6.7,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Sand,cnn,b,test,343,170,23297,100,5.23,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Sand,cnn,c,test,343,170,23301,100,5.76,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Clay,cnn,b,test,343,170,23297,100,6.13,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Clay,cnn,c,test,343,170,23301,100,5.36,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Db,cnn,b,test,197,135,23297,100,3.75,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,Db,cnn,c,test,197,135,23301,100,4.14,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,OC,cnn,b,test,252,123,23297,100,3.72,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+1-D,OC,cnn,c,test,252,123,23301,100,3.75,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,texture_label,cnn,b,test,969,132,23882,100,15.93,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,texture_label,cnn,c,test,969,132,23912,100,16.17,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Sand,cnn,b,test,969,132,23297,100,16.22,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Sand,cnn,c,test,969,132,23300,100,16.31,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Clay,cnn,b,test,969,132,23297,100,15.98,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Clay,cnn,c,test,969,132,23300,100,16.38,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Db,cnn,b,test,1090,115,23297,100,18.48,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,Db,cnn,c,test,1090,115,23300,100,17.94,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,OC,cnn,b,test,934,124,23297,100,15.3,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130
+3-D,OC,cnn,c,test,934,124,23300,100,15.44,cpu,"Linux x86_64, x86_64, 2 logical CPUs",2.14.1+cu130

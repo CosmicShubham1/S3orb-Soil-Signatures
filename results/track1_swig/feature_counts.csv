@@ -1,0 +1,19 @@
+group,target,n,train,test,test_blocks,note
+1-D,all curves (features),813,,,,clean curves before window rule
+1-D,texture_label,513,343.0,170.0,10.0,
+1-D,Sand,513,343.0,170.0,10.0,
+1-D,Clay,513,343.0,170.0,10.0,
+1-D,Db,332,197.0,135.0,7.0,
+1-D,OC,375,252.0,123.0,7.0,
+1-D,excluded: shorter than window,189,,,,
+1-D,excluded: too few points in window,41,,,,
+1-D,"OC > 20 % (kept, reported separately)",25,,,,
+3-D,all curves (features),2428,,,,clean curves before window rule
+3-D,texture_label,1101,969.0,132.0,8.0,
+3-D,Sand,1101,969.0,132.0,8.0,
+3-D,Clay,1101,969.0,132.0,8.0,
+3-D,Db,1205,1090.0,115.0,7.0,
+3-D,OC,1058,934.0,124.0,6.0,
+3-D,excluded: shorter than window,339,,,,
+3-D,excluded: too few points in window,339,,,,
+3-D,"OC > 20 % (kept, reported separately)",35,,,,

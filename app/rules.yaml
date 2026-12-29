@@ -1,0 +1,297 @@
+# S3orb Soil Advisor: every advice, crop and nutrient rule, with its source.
+# status: verified   = we opened the source and the wording/numbers below match it (date: 13 Dec 2026)
+#         s3orb_rule = a rule we set ourselves for this app (a threshold or wording choice); shown as "S3orb rule"
+#         to_verify  = source could not be opened from our environment; shown in the app with a "to verify" label
+# Quotes are kept short. URLs were opened on 13 Dec 2026 unless marked to_verify.
+
+sources:
+  fao_tm5:
+    cite: "Brouwer, Prins, Kay & Heibloem. Irrigation Water Management Training Manual No. 5: Irrigation Methods. FAO (year not checked)."
+    url: "https://www.fao.org/4/s8684e/s8684e00.htm"
+    status: verified
+  fao_tm1:
+    cite: "Irrigation Water Management Training Manual No. 1: Introduction to Irrigation. FAO (page shows (c) FAO 1985)."
+    url: "https://www.fao.org/4/r4082e/r4082e03.htm"
+    status: verified
+  fao_ayers:
+    cite: "Ayers & Westcot. Water quality for agriculture. FAO Irrigation and Drainage Paper 29 Rev. 1."
+    url: "https://www.fao.org/4/t0234e/t0234e03.htm"
+    status: verified
+  fao_vertisols:
+    cite: "Lecture notes on the major soils of the world, chapter on Vertisols. FAO."
+    url: "https://www.fao.org/4/y1899e/y1899e06.htm"
+    status: verified
+  ecocrop:
+    cite: "FAO ECOCROP crop database, crop data sheets (ids listed per crop)."
+    url: "https://ecocrop.apps.fao.org/ecocrop/srv/en/home"
+    status: verified
+  thien1979:
+    cite: "Thien, S.J. 1979. A flow diagram for teaching texture-by-feel analysis. J. Agron. Educ. 8:54-55 (as reproduced by USDA NRCS 'Guide to Texture by Feel')."
+    url: "https://www.nrcs.usda.gov/resources/education-and-teaching-materials/texture-by-feel"
+    status: to_verify
+    note: "NRCS pages returned HTTP 403 and three extension copies were unavailable from our environment on 13 Dec 2026. The flowchart steps below are the widely used version; check against the NRCS guide before any use beyond the demo."
+  mccoll2017:
+    cite: "McColl et al. 2017. Global characterization of surface soil moisture drydowns. Geophysical Research Letters."
+    url: "docs/papers (local copy)"
+    status: verified
+  shc_data:
+    cite: "Soil Health Card - soil nutrient analysis, block level, 2023-24 and 2024-25. India Data Portal."
+    url: "app/data/shc/shc_block_levels.csv.gz"
+    status: verified
+    note: "Levels (Low/Medium/High, Deficient/Sufficient, Acidic/Neutral/Alkaline, Saline/Non Saline) are the labels in the data itself; the numeric limits behind them are not in the file and are not shown."
+  gaul2025:
+    cite: "FAO GAUL 2025 level 2 (districts), Earth Engine asset FAO/GAUL_SIMPLIFIED_500m/2025/level2."
+    url: "https://developers.google.com/earth-engine/datasets/catalog/FAO_GAUL_SIMPLIFIED_500m_2025_level2"
+    status: verified
+  s3orb_research:
+    cite: "S3orb research results: SMAP drydown model (climate + tau LightGBM), test-set error; results/track3_smap/metrics_test.csv."
+    url: "results/track3_smap/metrics_test.csv"
+    status: verified
+
+# ---------------------------------------------------------------- 1. My farm (satellite drying)
+drying:
+  meaning:
+    text: "After rain, the top 5 cm of soil here loses about two-thirds of its extra water in about {tau} days (the drying time, tau)."
+    source: mccoll2017
+    status: verified
+    note: "tau is the e-folding time of theta(t) = theta_w + dtheta*exp(-t/tau); after one tau, exp(-1) = 37 % of the extra water is left. SMAP sees only the top ~5 cm, not the root zone."
+  min_drydowns: 3          # research rule (McColl 2017: >= 3 kept drydowns per cell)
+  interval_hint:
+    status: s3orb_rule
+    note: "Thresholds set by us for a simple hint; they are not from a published table. Confirm irrigation schedules with your KVK."
+    bands:
+      - {max_tau: 3, text: "Topsoil dries fast here (about {tau} days). Light, more frequent watering usually wastes less water than heavy, rare watering."}
+      - {max_tau: 7, text: "Topsoil dries at a medium pace here (about {tau} days). Check the soil by hand before each irrigation rather than watering on a fixed calendar."}
+      - {max_tau: 999, text: "Topsoil stays moist for a long time here (about {tau} days). Avoid watering again too soon: over-watering can cause waterlogging."}
+  estimate:
+    text: "S³orb estimate from satellite drying + climate"
+    source: s3orb_research
+    status: verified
+
+# ---------------------------------------------------------------- 2. Water soak test
+soak:
+  method:
+    source: fao_tm5
+    status: verified
+    steps:
+      - "Use an open tin can or a bottle with both ends cut off (about 10-30 cm wide). Push it about 5-10 cm into the soil, keeping it straight."
+      - "Mark a line 25 mm (one inch) above the soil inside the can."
+      - "Pour water to the mark and note the time. Note the minutes until the water has soaked in."
+      - "Repeat once straight away with a second fill to the same mark. The second time is the more useful one: dry soil drinks fast at first."
+      - "For a better reading, keep adding water and write down the depth every few minutes until the drop is the same in each interval."
+    note: "Farmer version of the FAO ring-infiltrometer test (Annex 2): FAO uses a 30 cm ring hammered 15 cm deep, refills after each reading, and continues 'until the drop in water level is the same over the same time interval'; FAO advises at least two tests per site."
+  rate_classes:            # FAO Training Manual No. 1, section 2.2.2
+    source: fao_tm1
+    status: verified
+    classes:
+      - {max: 15,  label: "Low",    text: "less than 15 mm/hour"}
+      - {max: 50,  label: "Medium", text: "15 to 50 mm/hour"}
+      - {max: 1.0e+9, label: "High",   text: "more than 50 mm/hour"}
+  basic_rate_table:        # FAO TM5 Annex 2, Table 7 (mm/hour)
+    source: fao_tm5
+    status: verified
+    note: "FAO Table 7 'Basic infiltration rates for various soil types'. The web text prints 'less than 30' for sand, but Chapter 7.2 of the same manual describes coarse sand as 'more than 30 mm/hour', so we use > 30. These are STEADY (basic) rates after a long test; a quick two-fill test reads higher."
+    rows:
+      - {soil: "sand",       lo: 30, hi: 1.0e+9}
+      - {soil: "sandy loam", lo: 20, hi: 30}
+      - {soil: "loam",       lo: 10, hi: 20}
+      - {soil: "clay loam",  lo: 5,  hi: 10}
+      - {soil: "clay",       lo: 1,  hi: 5}
+  advice:
+    - id: soak_high
+      when: "rate > 30"
+      text: "Water soaks in very fast. FAO: above 30 mm/hour, sprinkler or drip irrigation should be used; basins/furrows lose water deep below the roots."
+      source: fao_tm5
+      status: verified
+    - id: soak_medium
+      when: "5 <= rate <= 30"
+      text: "Water soaks in at a moderate rate. Surface irrigation (furrows, borders, basins) can work well here (FAO: all soils except coarse sand above 30 mm/hour)."
+      source: fao_tm5
+      status: verified
+    - id: soak_low
+      when: "rate < 5"
+      text: "Water soaks in slowly. Clay soils with low infiltration suit surface irrigation, but apply water slowly: on slowly draining soil, water can run off or stand. Many crops cannot withstand saturated soil for more than 2-5 days."
+      source: fao_tm1
+      status: verified
+    - id: soak_quick_caveat
+      text: "A quick test reads the early, fast soaking. The steady rate is lower. For a better number, keep going until each interval takes in the same amount."
+      source: fao_tm5
+      status: verified
+
+# ---------------------------------------------------------------- 3. Look and feel
+feel:
+  quick:
+    source: fao_tm1
+    status: verified
+    options:
+      - {key: gritty, label: "Gritty; grains fall apart in the hand even when moist", texture: "coarse (sandy)"}
+      - {key: floury, label: "Soft like flour when dry; silky when wet", texture: "medium (loamy/silty)"}
+      - {key: sticky, label: "Sticks to the fingers when wet and forms a ball when pressed", texture: "fine (clayey)"}
+  flowchart:
+    source: thien1979
+    status: to_verify
+    start: "Take a walnut-sized lump (about 25 g) of soil, add water slowly and knead it until it is moist and mouldable, like putty."
+    ribbon_cm: [2.5, 5.0]    # weak < 2.5 cm (1 inch); medium 2.5-5 cm; strong > 5 cm (2 inches)
+    classes:
+      no_ball: "sand"
+      no_ribbon: "loamy sand"
+      weak:   {gritty: "sandy loam", smooth: "silt loam", neither: "loam"}
+      medium: {gritty: "sandy clay loam", smooth: "silty clay loam", neither: "clay loam"}
+      strong: {gritty: "sandy clay", smooth: "silty clay", neither: "clay"}
+  texture_group:            # used for crop matching; mapping of USDA classes to ECOCROP texture words
+    status: to_verify
+    note: "ECOCROP uses heavy / medium / light; the class-to-word mapping is ours (S3orb rule) and should be checked."
+    light: ["sand", "loamy sand", "sandy loam"]
+    medium: ["loam", "silt loam", "silt", "sandy clay loam"]
+    heavy: ["clay loam", "silty clay loam", "sandy clay", "silty clay", "clay"]
+  observations:
+    - id: white_crust
+      question: "Is there a white crust on the dry soil surface?"
+      text: "A white crust can be salt collecting at the surface. FAO: salts 'can accumulate rapidly in the top few centimetres of the soil'; control needs leaching with good water plus adequate drainage. Get an EC (salinity) test."
+      source: fao_ayers
+      status: verified
+      note: "FAO text describes surface salt accumulation and its control; the visual cue 'white crust' itself is to verify."
+    - id: standing_water
+      question: "Does water stand on the field for more than a day after rain or irrigation?"
+      text: "Standing water means poor drainage. Many crops cannot withstand saturated soil for more than 2-5 days. Improve surface drainage (field channels, raised or broad beds)."
+      source: fao_tm1
+      status: verified
+    - id: deep_cracks
+      question: "Does the soil form deep, wide cracks when it dries?"
+      text: "Deep cracks when dry are typical of swelling clay (Vertisol, black cotton) soils: very hard when dry, sticky when wet, and once wet, infiltration becomes almost zero and the field floods easily. Plough only in the short window between wet and dry; broad beds and furrows protect crops from waterlogging."
+      source: fao_vertisols
+      status: verified
+
+# ---------------------------------------------------------------- 4. Soil nutrients (Soil Health Card)
+nutrients:
+  label: "Typical for your block from {n} Soil Health Card lab tests, not your own field."
+  source: shc_data
+  status: verified
+  attention:
+    status: s3orb_rule
+    note: "A nutrient is flagged when at least half of the block's tested samples are in the poor level (Low / Deficient / Saline / Acidic or Alkaline for pH). Threshold set by us."
+    share: 0.5
+    poor_levels: ["Low", "Deficient", "Saline"]
+  always: "Get your own Soil Health Card test for exact fertiliser doses. This app gives no fertiliser doses."
+  order: ["Nitrogen", "Phosphorus", "Potassium", "Organic Carbon", "Soil Ph", "Electrical Conductivity", "Sulphur", "Zinc", "Iron", "Copper", "Manganese", "Boron"]
+
+# ---------------------------------------------------------------- 5. Crop suggestions (FAO ECOCROP)
+crops:
+  source: ecocrop
+  status: verified
+  scoring:
+    status: s3orb_rule
+    note: "Per factor: inside ECOCROP optimal range = OK; inside absolute range only = caution; outside absolute = not suitable. Overall: any 'not suitable' -> not recommended; all OK -> well suited; else possible. Factors without data are skipped and said so."
+  ph_from_shc:
+    status: to_verify
+    note: "The Soil Health Card file gives only Acidic / Neutral / Alkaline shares, not pH values. We use the usual meaning acidic < 6.5, neutral 6.5-7.5, alkaline > 7.5 (to verify) and test the crop's range against that band."
+    bands: {Acidic: [4.5, 6.5], Neutral: [6.5, 7.5], Alkaline: [7.5, 9.0]}
+  season:
+    status: to_verify
+    note: "Main Indian growing season per crop (kharif = monsoon, rabi = winter); general knowledge, to verify with ICAR/state crop calendars."
+  list:
+    - {name: "Rice (paddy)", sci: "Oryza sativa", id: 1574, ph_opt: [5.5, 7], ph_abs: [4.5, 9], rain_opt: [1500, 2000], rain_abs: [1000, 4000], tex_opt: [wide], tex_abs: [wide], drain_opt: [poorly], drain_abs: [poorly], season: [kharif]}
+    - {name: "Wheat", sci: "Triticum aestivum", id: 2114, ph_opt: [6, 7], ph_abs: [5.5, 8.5], rain_opt: [750, 900], rain_abs: [300, 1600], tex_opt: [medium, organic], tex_abs: [heavy, medium], drain_opt: [well], drain_abs: [well], season: [rabi]}
+    - {name: "Maize", sci: "Zea mays", id: 2175, ph_opt: [5, 7], ph_abs: [4.5, 8.5], rain_opt: [600, 1200], rain_abs: [400, 1800], tex_opt: [], tex_abs: [], drain_opt: [], drain_abs: [], season: [kharif, rabi]}
+    - {name: "Pearl millet (bajra)", sci: "Pennisetum glaucum", id: 8418, ph_opt: [5, 6.5], ph_abs: [4.5, 8.3], rain_opt: [400, 900], rain_abs: [200, 1700], tex_opt: [medium, light], tex_abs: [medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif]}
+    - {name: "Sorghum (jowar)", sci: "Sorghum bicolor", id: 48747, ph_opt: [5.5, 7.5], ph_abs: [5, 8], rain_opt: [400, 600], rain_abs: [300, 700], tex_opt: [heavy, medium], tex_abs: [wide], drain_opt: [well], drain_abs: [well, excessive], season: [kharif, rabi]}
+    - {name: "Finger millet (ragi)", sci: "Eleusine coracana ssp. coracana", id: 5657, ph_opt: [6, 7], ph_abs: [5.5, 8.2], rain_opt: [500, 1100], rain_abs: [300, 4300], tex_opt: [medium], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif]}
+    - {name: "Chickpea (chana)", sci: "Cicer arietinum", id: 2479, ph_opt: [6, 8.5], ph_abs: [4.7, 9.5], rain_opt: [600, 1000], rain_abs: [300, 1800], tex_opt: [heavy, medium], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [rabi]}
+    - {name: "Pigeonpea (tur/arhar)", sci: "Cajanus cajan", id: 576, ph_opt: [5, 7], ph_abs: [4.5, 8.4], rain_opt: [600, 1500], rain_abs: [400, 4000], tex_opt: [medium, light], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif]}
+    - {name: "Groundnut", sci: "Arachis hypogaea", id: 2199, ph_opt: [5.5, 6.5], ph_abs: [4.5, 8.5], rain_opt: [600, 1500], rain_abs: [400, 4000], tex_opt: [medium], tex_abs: [heavy, medium, light, organic], drain_opt: [well], drain_abs: [well], season: [kharif]}
+    - {name: "Indian mustard (sarson)", sci: "Brassica juncea", id: 548, ph_opt: [5.5, 6.5], ph_abs: [5, 8], rain_opt: [700, 2400], rain_abs: [500, 4200], tex_opt: [medium, organic], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well], season: [rabi]}
+    - {name: "Soybean", sci: "Glycine max", id: 1150, ph_opt: [5.5, 6.5], ph_abs: [4.5, 8.4], rain_opt: [600, 1500], rain_abs: [450, 1800], tex_opt: [medium, organic], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [poorly, well, excessive], season: [kharif]}
+    - {name: "Cotton", sci: "Gossypium hirsutum", id: 1160, ph_opt: [6, 7.5], ph_abs: [5, 9.5], rain_opt: [750, 1200], rain_abs: [450, 1500], tex_opt: [heavy, medium], tex_abs: [heavy, medium, light, organic], drain_opt: [well], drain_abs: [well], season: [kharif]}
+    - {name: "Sugarcane", sci: "Saccharum officinarum", id: 1884, ph_opt: [5, 8], ph_abs: [4.5, 9], rain_opt: [1500, 2000], rain_abs: [1000, 5000], tex_opt: [], tex_abs: [], drain_opt: [], drain_abs: [], season: [year-round]}
+    - {name: "Potato", sci: "Solanum tuberosum", id: 1971, ph_opt: [5, 6.2], ph_abs: [4.2, 8.5], rain_opt: [500, 800], rain_abs: [250, 2000], tex_opt: [medium, organic], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [rabi]}
+    - {name: "Mung bean (moong)", sci: "Vigna radiata", id: 2150, ph_opt: [5.5, 6.2], ph_abs: [4.3, 8.3], rain_opt: [650, 900], rain_abs: [500, 1250], tex_opt: [medium, organic], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif, zaid]}
+    - {name: "Sesame (til)", sci: "Sesamum indicum", id: 1937, ph_opt: [5.5, 7.5], ph_abs: [4.5, 8], rain_opt: [500, 1000], rain_abs: [300, 1500], tex_opt: [medium], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif]}
+    - {name: "Guar (cluster bean)", sci: "Cyamopsis tetragonoloba", id: 830, ph_opt: [7.5, 8], ph_abs: [5.5, 8.5], rain_opt: [500, 800], rain_abs: [400, 2700], tex_opt: [medium, light], tex_abs: [heavy, medium, light], drain_opt: [well], drain_abs: [well, excessive], season: [kharif]}
+    - {name: "Onion", sci: "Allium cepa", id: 364, ph_opt: [6, 7], ph_abs: [4.3, 8.3], rain_opt: [350, 600], rain_abs: [300, 2800], tex_opt: [medium, organic], tex_abs: [wide, organic], drain_opt: [well], drain_abs: [well], season: [rabi]}
+  notes:
+    rainfall: "Rainfall = CHIRPS mean annual rainfall for your satellite cell (2015-2026). Irrigation can replace missing rain; this is said in the reason."
+    drainage: "Drainage from the soak test: steady rate < 5 mm/h -> poorly; 5-30 -> well; > 30 -> excessive (S3orb rule using FAO TM5 rate bands)."
+
+report:
+  footer: "Research prototype: guidance only, not a substitute for a lab soil test."
+
+qa:
+  model: "sentence-transformers/all-MiniLM-L6-v2"
+  threshold: 0.50
+  fallback: "I'm not sure. Please consult your local KVK or agriculture officer."
+  threshold_note: "S3orb rule: cosine similarity below 0.50 -> no answer. First set at 0.45; raised to 0.50 on 13 Dec 2026 after near-miss tests ('What is the price of onion?' matched at 0.49). Crop facts are only returned when the question names the crop."
+
+# ---------------------------------------------------------------- Farmer pages (plain-language layer, added 13 Dec 2026)
+# Short wording for the redesigned farmer pages. Each item says which rule above it shortens ("from") and keeps
+# that rule's source. New mapping choices are S3orb rules and are listed under "Sources and notes" in the app.
+farmer:
+  places:                   # presets; each snaps to a satellite cell with >= 3 drydowns (checked 13 Dec 2026)
+    status: s3orb_rule
+    note: "Punjab and Bihar presets moved from the city centre (no satellite drying data there) to the nearest cell with data in the same district: Ludhiana district 30.765 N 75.80 E (16 km south of the city, 16 drydowns); Patna district 25.405 N 85.16 E (21 km south of the city, 21 drydowns)."
+    list:
+      - {name: "Naya Raipur",  region: "Chhattisgarh",              lat: 21.16,  lon: 81.79}
+      - {name: "Akola",        region: "Deccan black-soil, Maharashtra", lat: 20.70, lon: 77.00}
+      - {name: "Barmer",       region: "Western Rajasthan",         lat: 25.75,  lon: 71.39}
+      - {name: "Ludhiana district", region: "Punjab",               lat: 30.7645, lon: 75.80}
+      - {name: "Patna district",    region: "Gangetic plain, Bihar", lat: 25.4045, lon: 85.16}
+      - {name: "Palakkad",     region: "Kerala",                    lat: 10.78,  lon: 76.65}
+  feel:
+    status: s3orb_rule
+    note: "Farmer answer -> FAO quick rub test class (fao_tm1) -> crop-matching soil group (coarse = light, medium = medium, fine = heavy; mapping is ours, to verify). 'Not sure' uses the satellite soil estimate."
+    map:
+      sticky: {quick: sticky, group: heavy,  name: "Clayey soil"}
+      smooth: {quick: floury, group: medium, name: "Loamy soil"}
+      gritty: {quick: gritty, group: light,  name: "Sandy soil"}
+  soil_line:                # from soak.basic_rate_table (FAO TM5 Table 7): sand fastest, clay slowest
+    source: fao_tm5
+    light:  "Water soaks in fast."
+    medium: "Water soaks in at a medium speed."
+    heavy:  "Water soaks in slowly."
+  soak:
+    status: s3orb_rule
+    fill_mm: 25             # the 25 mm mark of the soak-test method (soak.method)
+    note: "Farmer soak speed = minutes for the 2nd 25 mm fill to soak in. fast < 10 min (more than 150 mm/hour), medium 10-60 min (25-150 mm/hour), slow > 60 min (less than 25 mm/hour). If minutes are typed, rate = 25 x 60 / minutes and the existing soak advice bands are used unchanged. Without minutes, each speed takes the advice band covering most of its range: fast and medium -> above 30 mm/hour (soak_high); slow -> 5-30 mm/hour (soak_medium; below 5 mm/hour needs more than 5 hours). A quick test reads higher than the steady rate (soak_quick_caveat)."
+    fast_max_min: 10
+    slow_min_min: 60
+    category_advice: {fast: soak_high, medium: soak_high, slow: soak_medium}
+    said: {fast: "Your soak test: water soaks in fast.", medium: "Your soak test: water soaks in at a medium speed.", slow: "Your soak test: water soaks in slowly."}
+    action:                 # from soak.advice
+      soak_high:   "Use drip or sprinkler if you can; flooding loses water below the roots."
+      soak_medium: "Furrows, borders or basins work well on this soil."
+      soak_low:    "Water slowly so water does not run off or stand."
+    test_action: "Do the tin-can soak test (ask: 'How do I do the water soak test?')."
+  water:                    # from drying.meaning and drying.interval_hint
+    source: mccoll2017
+    moist: "Soil stays moist about {days} days after rain."
+    note: "'Days soil stays moist' is the median drying time (tau) of the top 5 cm: in that time the topsoil loses about two-thirds of its extra water after rain (drying.meaning). It is not a fixed irrigation interval."
+    bands:                  # same thresholds as drying.interval_hint (S3orb rule)
+      - {max_tau: 3,   text: "Dries fast: water lightly and more often."}
+      - {max_tau: 7,   text: "Check the soil by hand before each watering."}
+      - {max_tau: 999, text: "Stays wet long: do not water again too soon."}
+    no_data: "No satellite data for this spot yet."
+    no_data_2: "Check the soil by hand before watering."
+    check_action: "Check soil moisture by hand before you water."
+  warnings:                 # from feel.observations
+    white_crust:    {title: "White crust on soil", text: "It may be salt. Get a salt (EC) soil test.", action: "Get a salt (EC) soil test."}
+    standing_water: {title: "Water stands after rain", text: "Most crops cannot take wet soil for more than 2-5 days. Make field drains or raised beds.", action: "Dig field channels or make raised beds."}
+    deep_cracks:    {title: "Deep cracks when dry", text: "Typical of swelling black clay. Plough only between wet and dry; use broad beds and furrows.", action: "Plan broad beds and furrows before the rains."}
+  nutrients:
+    status: s3orb_rule
+    note: "Share of the district's Soil Health Card samples in the poor level (Low / Deficient). Often low: half or more (same as nutrients.attention). Sometimes low: a quarter to half (S3orb rule). Usually fine: under a quarter. pH and salinity are not shown as nutrients."
+    often: 0.5
+    sometimes: 0.25
+    min_tests: 100            # S3orb rule (13 Dec 2026): a nutrient with fewer area tests than this gets no pill. Some districts have 1-6 tests for one nutrient (e.g. Nitrogen in Barmer, Ludhiana, Palakkad) next to thousands for the others; 100 separates these cases. Confirmed by Shubham, 13 Dec 2026.
+    poor_levels: ["Low", "Deficient"]
+    names: {Nitrogen: "Nitrogen", Phosphorus: "Phosphorus", Potassium: "Potassium", "Organic Carbon": "Organic carbon", Sulphur: "Sulphur", Zinc: "Zinc", Iron: "Iron", Copper: "Copper", Manganese: "Manganese", Boron: "Boron"}
+    shc_action: "Book your own Soil Health Card test."
+    shc_line: "Get your own Soil Health Card test for exact doses."
+  crops:                    # plain reasons for the crops.scoring checks
+    status: s3orb_rule
+    note: "Top 5 crops for the chosen season that are not 'not recommended' (order from crops.scoring), and up to 2 'not recommended' crops with the factor that rules them out. Display order: well suited first, then fewest caution factors, then rainfall closest to the crop's best range. Drainage is only checked with detailed soak readings (research page)."
+    good: "Rain, soil and pH suit it"
+    caution: {Rainfall_low: "Needs extra watering", Rainfall_high: "More rain than ideal", "Soil pH": "Soil pH borderline", Texture: "Soil not ideal", Drainage: "Drainage not ideal"}
+    avoid:   {Rainfall: "Too much rain", "Soil pH": "Soil pH unsuitable", Texture_heavy: "Soil too heavy", Texture_light: "Soil too sandy", Texture_medium: "Soil not suitable", Drainage: "Drainage unsuitable"}
+  qa_plain:                 # plain display text for long answers (same facts, fewer words)
+    "How do I do the water soak test? steps": "Push an open tin can 5-10 cm into the soil and mark a line 25 mm above the soil. Fill to the mark and time how many minutes the water takes to soak in. Fill again and time it once more: the second time is the useful one."
+    "What does the drying time tau mean?": "After rain, the top 5 cm of soil loses about two-thirds of its extra water in a few days. S³orb reads this from satellite data for your area. It shows how many days your soil stays moist."
+    "How often should I irrigate? irrigation interval": "If topsoil dries in about 3 days or less, water lightly and more often. Otherwise check the soil by hand before each watering. Where soil stays wet for more than a week, do not water again too soon."

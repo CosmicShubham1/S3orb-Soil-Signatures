@@ -1,0 +1,3 @@
+group,n_curves,window_fit_R2_median,window_fit_R2_lt_0.9,window_fit_R2_lt_0.99,origin_prepended,first_point_I_gt_0_at_t0,I_at_T_zero,full_fit_R2_median,spearman_fullS_vs_statS,median_abs_rel_diff_fullS_vs_statS,spearman_fullKs_vs_statKs,spearman_fullB_vs_stat(0.47Ks+A)
+1-D,583,0.9949503142509304,34,201,5,33,1,0.996320410456435,0.9999994549711222,3.809055711656874e-09,0.9625451937613052,
+3-D,1750,0.994200788312129,286,729,9,0,0,0.9973475782355261,0.9970510121238496,7.557313469664731e-08,,0.9981796811168747

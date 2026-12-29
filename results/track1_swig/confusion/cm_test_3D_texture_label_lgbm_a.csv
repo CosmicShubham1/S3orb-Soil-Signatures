@@ -1,0 +1,11 @@
+,pred: clay,pred: clay loam,pred: loam,pred: loamy sand,pred: sand,pred: sandy clay loam,pred: sandy loam,pred: silt loam,pred: silty clay,pred: silty clay loam
+true: clay,0,5,0,0,0,2,0,1,0,0
+true: clay loam,0,3,1,0,0,2,0,0,0,3
+true: loam,1,0,4,0,0,3,8,7,0,3
+true: loamy sand,3,1,0,0,0,2,1,1,0,1
+true: sand,0,2,0,0,0,3,3,0,0,1
+true: sandy clay loam,0,1,0,0,0,1,1,0,0,0
+true: sandy loam,1,1,1,0,0,3,11,3,0,1
+true: silt loam,1,1,4,0,0,1,9,2,0,2
+true: silty clay,0,6,2,0,0,0,3,0,1,0
+true: silty clay loam,1,6,1,0,0,4,3,0,0,0

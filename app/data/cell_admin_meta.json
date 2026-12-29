@@ -1,0 +1,8 @@
+{
+  "asset": "FAO/GAUL_SIMPLIFIED_500m/2025/level2",
+  "filter": "GAUL0_NAME == India",
+  "join": "point-in-polygon (cell centre)",
+  "n_cells": 43480,
+  "n_named": 40716,
+  "exported": "2026-12-13 19:08"
+}

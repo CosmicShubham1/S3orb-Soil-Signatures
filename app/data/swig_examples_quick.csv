@@ -1,0 +1,4 @@
+example,curve_id,texture,n_points,max_t_min,max_I_mm,start_I_mm,first_25mm_min,second_25mm_min
+sandy field,1498,sand,17,208.0,964.0,0.0,2.3,2.5
+loamy field,1088,loam,21,120.0,305.0,51.0,2.7,11.5
+clayey field,437,clay,35,210.0,130.99999999999997,0.0,4.1,8.8

@@ -1,0 +1,5 @@
+y_true,pred: Disc infiltrometer,pred: Mini-infiltrometer,pred: Single ring,pred: Tension infiltrometer
+Disc infiltrometer,13,54,273,29
+Mini-infiltrometer,35,132,27,68
+Single ring,182,26,185,22
+Tension infiltrometer,22,120,42,308

@@ -1,0 +1,13 @@
+# Track 3 (SMAP) environment: Python 3.11 in .venv-track3 (Track 1 keeps its own environment).
+# Create:  conda create -p .venv-track3 -c conda-forge --override-channels python=3.11
+# Install: .venv-track3\python.exe -m pip install -r requirements-track3.txt
+earthengine-api
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+matplotlib
+pyarrow
+shapely
+pyshp

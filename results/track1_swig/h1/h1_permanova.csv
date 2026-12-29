@@ -1,0 +1,11 @@
+group,analysis,n,n_blocks,n_classes,df1,df2,pseudo_F,R2,p,n_perm,significant_at_0025
+1-D,"primary: shape, unit level, within-block",233,20.0,10,9,204,0.9253048116244824,0.03922117371479229,0.126,9999,False
+1-D,"sensitivity: shape, curve level, within-block",430,20.0,10,9,401,2.0865048087859024,0.04473440479445599,0.0013,9999,True
+1-D,"sensitivity: shape, classes with >= 5 units",227,19.0,9,8,200,1.1758332152942368,0.04492056492044008,0.0859,9999,False
+1-D,"sensitivity: standardised fit features (fit_S, fit_Ks, fit_A), within-block",233,20.0,10,9,204,2.329111412845456,0.0931801924883675,0.062,9999,False
+1-D,"reference: shape, naive (no centring, free permutation)",233,,10,9,223,4.628034390149035,0.157385021835815,0.0001,9999,True
+3-D,"primary: shape, unit level, within-block",385,25.0,10,9,351,0.4530228112605847,0.01148258812582756,0.7405,9999,False
+3-D,"sensitivity: shape, curve level, within-block",928,25.0,10,9,894,0.620643020358473,0.006209287944306475,0.2747,9999,False
+3-D,"sensitivity: shape, classes with >= 5 units",385,25.0,10,9,351,0.4530228112605847,0.01148258812582756,0.7379,9999,False
+3-D,"sensitivity: standardised fit features (fit_S, fit_B), within-block",385,25.0,10,9,351,0.48725394311475423,0.01233952464298204,0.7386,9999,False
+3-D,"reference: shape, naive (no centring, free permutation)",385,,10,9,375,2.054740337029282,0.04699620798698419,0.0291,9999,False

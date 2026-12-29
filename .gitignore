@@ -1,0 +1,27 @@
+# Large raw data and videos: listed with SHA-256 in the MANIFEST files, not uploaded
+data/raw/videos/**/*.mp4
+soil-test/*.mp4
+data/processed/pilot_videos/*.npz
+data/raw/smap/*
+!data/raw/smap/MANIFEST.csv
+results/track3_smap/smoke/
+data/processed/track3/smoke/
+data/processed/track3/cv_strips/
+
+# Model weights (87 MB, all-MiniLM-L6-v2): download from Hugging Face (see README)
+app/models/minilm/*.safetensors
+
+# Local notes and manuscript
+.*/
+!.streamlit/
+reports/
+paper/
+
+# Python / environments / OS
+.venv*/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+~$*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,13 @@
+# S3orb Soil Advisor: theme only ("earth after rain"). No secrets here.
+[theme]
+base = "light"
+primaryColor = "#2f7d32"
+backgroundColor = "#fbf6ea"
+secondaryBackgroundColor = "#f1e7d2"
+textColor = "#2d2319"
+font = "'Segoe UI', system-ui, -apple-system, Roboto, 'Noto Sans', 'Helvetica Neue', Arial, sans-serif"
+baseRadius = "large"
+
+[theme.sidebar]
+backgroundColor = "#4a2e19"
+textColor = "#fbf6ea"

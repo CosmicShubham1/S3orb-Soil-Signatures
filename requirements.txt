@@ -1,0 +1,14 @@
+numpy
+pandas
+scipy
+scikit-learn
+lightgbm
+xgboost
+matplotlib
+openpyxl
+pyarrow
+earthengine-api
+# PyTorch is preinstalled in Google Colab. For local use, install the CPU build:
+# pip install torch --index-url https://download.pytorch.org/whl/cpu
+# Figure 11 (map) only, not needed by the pipeline: pip install cartopy
+# Locally cartopy 0.22.0 is used with numpy 1.22.1; installing the newest cartopy upgrades numpy to 2.x

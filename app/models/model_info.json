@@ -1,0 +1,51 @@
+{
+  "feature_set": "climate + tau (research feature set 'both', primary run)",
+  "features": [
+    "aridity_index",
+    "rain_mean_mm_yr",
+    "rain_month_cv",
+    "vwc_mean",
+    "tau_median",
+    "tau_iqr",
+    "n_kept"
+  ],
+  "params": {
+    "n_estimators": 300,
+    "learning_rate": 0.05,
+    "num_leaves": 15,
+    "min_child_samples": 20,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "random_state": 42,
+    "deterministic": true,
+    "force_row_wise": true,
+    "n_jobs": 1,
+    "verbose": -1
+  },
+  "n_train_cells": 26315,
+  "n_test_cells": 4744,
+  "targets": {
+    "sand_pct": {
+      "test_mae": 4.883213105990933,
+      "test_r2": 0.5974960546455494,
+      "test_mae_climate_only": 5.089835327368362,
+      "test_r2_climate_only": 0.554499036063614,
+      "n_trees": 300,
+      "train_seconds": 3.334,
+      "max_abs_diff_vs_research_test_predictions": 0.0
+    },
+    "clay_pct": {
+      "test_mae": 4.48239971095543,
+      "test_r2": 0.5085285131554114,
+      "test_mae_climate_only": 4.987980654689274,
+      "test_r2_climate_only": 0.39076139638102747,
+      "n_trees": 300,
+      "train_seconds": 1.992,
+      "max_abs_diff_vs_research_test_predictions": 0.0
+    }
+  },
+  "hardware": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel (Windows), n_jobs=1",
+  "source": "results/track3_smap/metrics_test.csv (run primary, model lgbm_both / lgbm_climate)",
+  "built": "2026-12-13 19:05"
+}

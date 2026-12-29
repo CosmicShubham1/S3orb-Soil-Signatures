@@ -1,0 +1,502 @@
+{
+ "1_primary": {
+  "video": 1,
+  "method": "primary",
+  "t_pour_s": 7.6016,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 315.4126444444445,
+  "pour_zone_baseline_L": 58.54302978515625,
+  "n_dry_frames": 71,
+  "dry_L": 19.364501953125,
+  "dry_a": 8.448575973510742,
+  "dry_b": 17.529735565185547,
+  "t_front_bottom_s": 233.413,
+  "ref_L_change_max": 7.0770263671875,
+  "geometry": {
+   "strip_x": [
+    880,
+    940
+   ],
+   "bar_y": [
+    435,
+    508
+   ],
+   "surf_zone_y": [
+    380,
+    432
+   ],
+   "soil_top_y": 510,
+   "soil_top_hidden": true,
+   "bottom_y": 966,
+   "tube_x": [
+    674,
+    1046
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    655,
+    1050
+   ],
+   "surface_y": 471.5,
+   "surface_bounds": [
+    435,
+    510
+   ],
+   "column_px": 494.5,
+   "px_per_cm_height": 154.53125,
+   "px_per_cm_width": 158.0,
+   "height_to_width": 1.2518987341772152,
+   "column_cm_by_width_scale": 3.1297468354430378,
+   "px_per_cm_height_range": [
+    142.5,
+    165.9375
+   ]
+  },
+  "W_wet_contrast_L": 15.565272331237793,
+  "wet_threshold_L": 7.7826361656188965
+ },
+ "1_rowwise": {
+  "video": 1,
+  "method": "rowwise",
+  "t_pour_s": 7.6016,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 315.4126444444445,
+  "pour_zone_baseline_L": 58.54302978515625,
+  "n_dry_frames": 71,
+  "dry_L": 19.364501953125,
+  "dry_a": 8.448575973510742,
+  "dry_b": 17.529735565185547,
+  "t_front_bottom_s": 229.50191111111113,
+  "ref_L_change_max": 7.0770263671875,
+  "geometry": {
+   "strip_x": [
+    880,
+    940
+   ],
+   "bar_y": [
+    435,
+    508
+   ],
+   "surf_zone_y": [
+    380,
+    432
+   ],
+   "soil_top_y": 510,
+   "soil_top_hidden": true,
+   "bottom_y": 966,
+   "tube_x": [
+    674,
+    1046
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    655,
+    1050
+   ],
+   "surface_y": 471.5,
+   "surface_bounds": [
+    435,
+    510
+   ],
+   "column_px": 494.5,
+   "px_per_cm_height": 154.53125,
+   "px_per_cm_width": 158.0,
+   "height_to_width": 1.2518987341772152,
+   "column_cm_by_width_scale": 3.1297468354430378,
+   "px_per_cm_height_range": [
+    142.5,
+    165.9375
+   ]
+  },
+  "rows_soil": 457,
+  "rows_usable_D3": 457,
+  "rows_arrived": 457,
+  "D_median_L": 14.033726692199707
+ },
+ "2_primary": {
+  "video": 2,
+  "method": "primary",
+  "t_pour_s": 2.6000555555555556,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 360.9197666666667,
+  "pour_zone_baseline_L": 50.49415588378906,
+  "n_dry_frames": 21,
+  "dry_L": 24.133785247802734,
+  "dry_a": 5.255414962768555,
+  "dry_b": 19.94318389892578,
+  "t_front_bottom_s": 192.60424444444448,
+  "ref_L_change_max": 20.343017578125,
+  "geometry": {
+   "strip_x": [
+    860,
+    920
+   ],
+   "bar_y": [
+    445,
+    516
+   ],
+   "surf_zone_y": [
+    390,
+    442
+   ],
+   "soil_top_y": 518,
+   "soil_top_hidden": true,
+   "bottom_y": 986,
+   "tube_x": [
+    650,
+    1028
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    633,
+    1033
+   ],
+   "surface_y": 480.5,
+   "surface_bounds": [
+    445,
+    518
+   ],
+   "column_px": 505.5,
+   "px_per_cm_height": 157.96875,
+   "px_per_cm_width": 160.0,
+   "height_to_width": 1.26375,
+   "column_cm_by_width_scale": 3.159375,
+   "px_per_cm_height_range": [
+    146.25,
+    169.0625
+   ]
+  },
+  "W_wet_contrast_L": 15.154157638549805,
+  "wet_threshold_L": 7.577078819274902
+ },
+ "2_rowwise": {
+  "video": 2,
+  "method": "rowwise",
+  "t_pour_s": 2.6000555555555556,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 360.9197666666667,
+  "pour_zone_baseline_L": 50.49415588378906,
+  "n_dry_frames": 21,
+  "dry_L": 24.133785247802734,
+  "dry_a": 5.255414962768555,
+  "dry_b": 19.94318389892578,
+  "t_front_bottom_s": 153.21333333333337,
+  "ref_L_change_max": 20.343017578125,
+  "geometry": {
+   "strip_x": [
+    860,
+    920
+   ],
+   "bar_y": [
+    445,
+    516
+   ],
+   "surf_zone_y": [
+    390,
+    442
+   ],
+   "soil_top_y": 518,
+   "soil_top_hidden": true,
+   "bottom_y": 986,
+   "tube_x": [
+    650,
+    1028
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    633,
+    1033
+   ],
+   "surface_y": 480.5,
+   "surface_bounds": [
+    445,
+    518
+   ],
+   "column_px": 505.5,
+   "px_per_cm_height": 157.96875,
+   "px_per_cm_width": 160.0,
+   "height_to_width": 1.26375,
+   "column_cm_by_width_scale": 3.159375,
+   "px_per_cm_height_range": [
+    146.25,
+    169.0625
+   ]
+  },
+  "rows_soil": 469,
+  "rows_usable_D3": 469,
+  "rows_arrived": 469,
+  "D_median_L": 14.832414627075195
+ },
+ "3_primary": {
+  "video": 3,
+  "method": "primary",
+  "t_pour_s": 3.2,
+  "t_pour_how": "visual (rule found no pour): latest possible time, see pilot_geometry.json",
+  "duration_s_strip": 244.30062222222224,
+  "pour_zone_baseline_L": 16.42461395263672,
+  "n_dry_frames": 27,
+  "dry_L": 8.493419647216797,
+  "dry_a": 5.617391109466553,
+  "dry_b": 5.280816078186035,
+  "t_front_bottom_s": 0.005766666666666698,
+  "ref_L_change_max": 9.6099853515625,
+  "geometry": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    440,
+    506
+   ],
+   "surf_zone_y": [
+    380,
+    436
+   ],
+   "soil_top_y": 345,
+   "soil_top_hidden": false,
+   "bottom_y": 998,
+   "tube_x": [
+    733,
+    1140
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    715,
+    1152
+   ],
+   "t_pour_visual_s": 3.2,
+   "t_pour_visual_note": "pour rule found no pour (dark soil, no ponding above the bar). Visual: first visible change (left wall just below the bar) at 3.20 s, none at 3.15 s (frame sheets at 0.05 s, 14 Dec 2026). Water reaching the clods above the bar earlier cannot be seen, so this is a latest-possible pour time.",
+   "surface_y": 345,
+   "surface_bounds": [
+    345,
+    345
+   ],
+   "column_px": 653,
+   "px_per_cm_height": 204.0625,
+   "px_per_cm_width": 174.8,
+   "height_to_width": 1.494279176201373,
+   "column_cm_by_width_scale": 3.735697940503432,
+   "px_per_cm_height_range": [
+    204.0625,
+    204.0625
+   ]
+  },
+  "W_wet_contrast_L": -7.567487716674805,
+  "wet_threshold_L": -3.7837438583374023
+ },
+ "3_rowwise": {
+  "video": 3,
+  "method": "rowwise",
+  "t_pour_s": 3.2,
+  "t_pour_how": "visual (rule found no pour): latest possible time, see pilot_geometry.json",
+  "duration_s_strip": 244.30062222222224,
+  "pour_zone_baseline_L": 16.42461395263672,
+  "n_dry_frames": 27,
+  "dry_L": 8.493419647216797,
+  "dry_a": 5.617391109466553,
+  "dry_b": 5.280816078186035,
+  "t_front_bottom_s": 4.604411111111111,
+  "ref_L_change_max": 9.6099853515625,
+  "geometry": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    440,
+    506
+   ],
+   "surf_zone_y": [
+    380,
+    436
+   ],
+   "soil_top_y": 345,
+   "soil_top_hidden": false,
+   "bottom_y": 998,
+   "tube_x": [
+    733,
+    1140
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    715,
+    1152
+   ],
+   "t_pour_visual_s": 3.2,
+   "t_pour_visual_note": "pour rule found no pour (dark soil, no ponding above the bar). Visual: first visible change (left wall just below the bar) at 3.20 s, none at 3.15 s (frame sheets at 0.05 s, 14 Dec 2026). Water reaching the clods above the bar earlier cannot be seen, so this is a latest-possible pour time.",
+   "surface_y": 345,
+   "surface_bounds": [
+    345,
+    345
+   ],
+   "column_px": 653,
+   "px_per_cm_height": 204.0625,
+   "px_per_cm_width": 174.8,
+   "height_to_width": 1.494279176201373,
+   "column_cm_by_width_scale": 3.735697940503432,
+   "px_per_cm_height_range": [
+    204.0625,
+    204.0625
+   ]
+  },
+  "rows_soil": 587,
+  "rows_usable_D3": 489,
+  "rows_arrived": 489,
+  "D_median_L": 8.159528732299805
+ },
+ "4_primary": {
+  "video": 4,
+  "method": "primary",
+  "t_pour_s": 5.8062555555555555,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 300.40211111111114,
+  "pour_zone_baseline_L": 20.169227600097656,
+  "n_dry_frames": 54,
+  "dry_L": 9.91250991821289,
+  "dry_a": 3.4469680786132812,
+  "dry_b": 6.005167484283447,
+  "t_front_bottom_s": null,
+  "ref_L_change_max": 5.926513671875,
+  "geometry": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    450,
+    518
+   ],
+   "surf_zone_y": [
+    390,
+    446
+   ],
+   "soil_top_y": 362,
+   "soil_top_hidden": false,
+   "bottom_y": 1008,
+   "tube_x": [
+    760,
+    1154
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    745,
+    1160
+   ],
+   "surface_y": 362,
+   "surface_bounds": [
+    362,
+    362
+   ],
+   "column_px": 646,
+   "px_per_cm_height": 201.875,
+   "px_per_cm_width": 166.0,
+   "height_to_width": 1.5566265060240965,
+   "column_cm_by_width_scale": 3.891566265060241,
+   "px_per_cm_height_range": [
+    201.875,
+    201.875
+   ]
+  },
+  "W_wet_contrast_L": 31.535993576049805,
+  "wet_threshold_L": 15.767996788024902
+ },
+ "4_rowwise": {
+  "video": 4,
+  "method": "rowwise",
+  "t_pour_s": 5.8062555555555555,
+  "t_pour_how": "rule: zone above bar darkens >= 5 L* for 1 s",
+  "duration_s_strip": 300.40211111111114,
+  "pour_zone_baseline_L": 20.169227600097656,
+  "n_dry_frames": 54,
+  "dry_L": 9.91250991821289,
+  "dry_a": 3.4469680786132812,
+  "dry_b": 6.005167484283447,
+  "t_front_bottom_s": 22.401211111111113,
+  "ref_L_change_max": 5.926513671875,
+  "geometry": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    450,
+    518
+   ],
+   "surf_zone_y": [
+    390,
+    446
+   ],
+   "soil_top_y": 362,
+   "soil_top_hidden": false,
+   "bottom_y": 1008,
+   "tube_x": [
+    760,
+    1154
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    745,
+    1160
+   ],
+   "surface_y": 362,
+   "surface_bounds": [
+    362,
+    362
+   ],
+   "column_px": 646,
+   "px_per_cm_height": 201.875,
+   "px_per_cm_width": 166.0,
+   "height_to_width": 1.5566265060240965,
+   "column_cm_by_width_scale": 3.891566265060241,
+   "px_per_cm_height_range": [
+    201.875,
+    201.875
+   ]
+  },
+  "rows_soil": 578,
+  "rows_usable_D3": 513,
+  "rows_arrived": 513,
+  "D_median_L": 5.065482139587402
+ }
+}

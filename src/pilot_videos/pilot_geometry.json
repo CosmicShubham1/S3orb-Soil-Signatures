@@ -1,0 +1,144 @@
+{
+ "_note": "Per-video measurement geometry in full-resolution pixels (1920x1080, origin top-left). Set on 13 Dec 2026 by visual inspection of gridded frames (t = 0.5-1 s and t = 200 s) and brightness profiles (scratch checks, see reports/PILOT_SUMMARY.md, Method). strip_x: 60-px vertical strip right of the tube centre, inside a flat-brightness zone, avoiding the left-half reflection band and the tube walls. bar_y: the horizontal rack bar crossing the tube (masked). surf_zone_y: zone just above the bar used to detect the pour (empty glass in tubes 1-2, loose surface clods/granules in tubes 3-4). bottom_y: last soil row in the strip (detected from the strip profile at t ~ 0.5 s, checked by eye). soil_top_y: top of the soil column as seen in the strip; in tubes 1 and 2 the dry soil surface is hidden behind the bar, so the first visible soil row below the bar is used and the hidden band is reported. ref_xy: background patch (rack/wall, no tube) used to correct whole-frame brightness changes.",
+ "videos": {
+  "1": {
+   "strip_x": [
+    880,
+    940
+   ],
+   "bar_y": [
+    435,
+    508
+   ],
+   "surf_zone_y": [
+    380,
+    432
+   ],
+   "soil_top_y": 510,
+   "soil_top_hidden": true,
+   "bottom_y": 966,
+   "tube_x": [
+    674,
+    1046
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    655,
+    1050
+   ]
+  },
+  "2": {
+   "strip_x": [
+    860,
+    920
+   ],
+   "bar_y": [
+    445,
+    516
+   ],
+   "surf_zone_y": [
+    390,
+    442
+   ],
+   "soil_top_y": 518,
+   "soil_top_hidden": true,
+   "bottom_y": 986,
+   "tube_x": [
+    650,
+    1028
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    633,
+    1033
+   ]
+  },
+  "3": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    440,
+    506
+   ],
+   "surf_zone_y": [
+    380,
+    436
+   ],
+   "soil_top_y": 345,
+   "soil_top_hidden": false,
+   "bottom_y": 998,
+   "tube_x": [
+    733,
+    1140
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    715,
+    1152
+   ],
+   "t_pour_visual_s": 3.2,
+   "t_pour_visual_note": "pour rule found no pour (dark soil, no ponding above the bar). Visual: first visible change (left wall just below the bar) at 3.20 s, none at 3.15 s (frame sheets at 0.05 s, 14 Dec 2026). Water reaching the clods above the bar earlier cannot be seen, so this is a latest-possible pour time."
+  },
+  "4": {
+   "strip_x": [
+    960,
+    1020
+   ],
+   "bar_y": [
+    450,
+    518
+   ],
+   "surf_zone_y": [
+    390,
+    446
+   ],
+   "soil_top_y": 362,
+   "soil_top_hidden": false,
+   "bottom_y": 1008,
+   "tube_x": [
+    760,
+    1154
+   ],
+   "ref_xy": [
+    1450,
+    1650,
+    600,
+    800
+   ],
+   "tube_outer_x": [
+    745,
+    1160
+   ]
+  }
+ },
+ "scan_y": [
+  250,
+  1040
+ ],
+ "_note_outer": "tube_outer_x: outer glass edges (faint bright lines just outside the soil) read from 4x-zoomed crops at y 640-760 of the first frame, about +/-5 px per edge; used only for the cross-check scale (2.5 cm tube).",
+ "_note_surface": "Column top used for the depth scale: tubes 3 and 4 = soil_top_y (top of the loose surface clods/granules, visible). Tubes 1 and 2: the dry surface is hidden behind the rack bar (the glass above the bar is empty before the pour), so the top is taken as the bar mid-height, with the bar top and bottom as the bounds (rule set 14 Dec 2026, logged in DECISIONS.md).",
+ "setup": {
+  "soil_mass_g": 20,
+  "water_mL": 5,
+  "column_height_cm": 3.2,
+  "tube_diameter_cm": 2.5,
+  "source": "Shubham, message of 14 Dec 2026 (corrects the earlier 35 mL / 10 mL / 9 cm description)"
+ }
+}

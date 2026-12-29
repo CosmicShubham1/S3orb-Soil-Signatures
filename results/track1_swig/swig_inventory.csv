@@ -1,0 +1,100 @@
+section,item,count,definition
+totals,curves (union of all sheets),5023,distinct curve ids in I_cm/T_Hour/Metadata/Statistics
+totals,curves with >=1 point,5023,curves with at least one row having both T and I
+totals,curves in Metadata,5023,curve id present in Metadata sheet
+totals,curves in Statistics,5023,curve id present in Statistics sheet
+totals,points (rows with T and I),122509,sum over curves of rows with both T_Hour and I_cm
+labels,"texture fractions (sand, silt, clay all present)",3842,"Metadata Sand, Silt, Clay all non-empty"
+labels,"texture class given by database (not empty, not 'Error')",3806,Metadata 'Texture Class' maps to a USDA name
+labels,database texture class = 'Error',34,Metadata 'Texture Class' == Error
+labels,bulk density Db (g/cm3),3276,Metadata 'Db' non-empty
+labels,organic carbon OC (%),3099,Metadata 'OC' non-empty
+labels,initial water content WC_i (cm3/cm3),1569,Metadata 'WC_i' non-empty
+labels,measured Ksat (cm/h),1895,Metadata 'Ksat' non-empty
+labels,texture + Db + OC all present,2380,all three non-empty
+labels,texture + Db + OC + WC_i all present,1124,all four non-empty
+labels,sand+silt+clay differs from 100 by >1,34,|Sand+Silt+Clay-100| > 1 (texture-complete curves)
+labels,sand+silt+clay differs from 100 by >5,33,|Sand+Silt+Clay-100| > 5
+method: Metadata Instrument,10: Point source method,4,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,11: Hood infiltrometer,23,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,12: Tension infiltrometer,752,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,13: BEST method,197,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,1: Double ring,828,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,2: Single ring,570,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,3: Rainfall simulator,374,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,4: Guelph permeameter,181,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,5: Disc infiltrometer,607,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,6: Micro-infiltrometer,36,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,7: Mini-infiltrometer,1140,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,8: Aardvark Permeameter,50,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,9: Linear source method,10,Metadata 'Instrument' code (names from Read me Table 1)
+method: Metadata Instrument,not reported,251,Metadata 'Instrument' code (names from Read me Table 1)
+method: Statistics 1-D/3-D,3-D (= 3),3351,"Statistics column '1D = 1, 3D =3'"
+method: Statistics 1-D/3-D,empty (not fitted by authors),844,"Statistics column '1D = 1, 3D =3'"
+method: Statistics 1-D/3-D,"1-D (Statistics '1D = 1, 3D =3' = 1)",828,"Statistics column '1D = 1, 3D =3'"
+method: Statistics included,Included = 1,4179,"Statistics column 'Included = 1, Excluded = 0'"
+method: Statistics included,Excluded = 0,844,"Statistics column 'Included = 1, Excluded = 0'"
+method: Instrument x 1-D/3-D,10: Point source method | empty (not fitted by authors),4,cross-tabulation
+method: Instrument x 1-D/3-D,11: Hood infiltrometer | empty (not fitted by authors),23,cross-tabulation
+method: Instrument x 1-D/3-D,12: Tension infiltrometer | 3-D (= 3),752,cross-tabulation
+method: Instrument x 1-D/3-D,13: BEST method | 3-D (= 3),197,cross-tabulation
+method: Instrument x 1-D/3-D,"1: Double ring | 1-D (Statistics '1D = 1, 3D =3' = 1)",828,cross-tabulation
+method: Instrument x 1-D/3-D,2: Single ring | 3-D (= 3),569,cross-tabulation
+method: Instrument x 1-D/3-D,2: Single ring | empty (not fitted by authors),1,cross-tabulation
+method: Instrument x 1-D/3-D,3: Rainfall simulator | empty (not fitted by authors),374,cross-tabulation
+method: Instrument x 1-D/3-D,4: Guelph permeameter | empty (not fitted by authors),181,cross-tabulation
+method: Instrument x 1-D/3-D,5: Disc infiltrometer | 3-D (= 3),607,cross-tabulation
+method: Instrument x 1-D/3-D,6: Micro-infiltrometer | 3-D (= 3),36,cross-tabulation
+method: Instrument x 1-D/3-D,7: Mini-infiltrometer | 3-D (= 3),1140,cross-tabulation
+method: Instrument x 1-D/3-D,8: Aardvark Permeameter | 3-D (= 3),50,cross-tabulation
+method: Instrument x 1-D/3-D,9: Linear source method | empty (not fitted by authors),10,cross-tabulation
+method: Instrument x 1-D/3-D,not reported | empty (not fitted by authors),251,cross-tabulation
+texture: USDA class computed from fractions,sand,291,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,loamy sand,100,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,sandy loam,702,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,loam,719,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,silt loam,522,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,silt,0,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,sandy clay loam,223,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,clay loam,516,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,silty clay loam,254,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,sandy clay,0,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,silty clay,138,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,clay,363,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,unclassified,12,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: USDA class computed from fractions,ambiguous,2,NRCS triangle inequalities on Sand/Silt/Clay as reported (src/track1_swig/load_swig.py::usda_texture_class)
+texture: class given by database,sand,291,Metadata 'Texture Class'
+texture: class given by database,loamy sand,111,Metadata 'Texture Class'
+texture: class given by database,sandy loam,690,Metadata 'Texture Class'
+texture: class given by database,loam,716,Metadata 'Texture Class'
+texture: class given by database,silt loam,522,Metadata 'Texture Class'
+texture: class given by database,silt,0,Metadata 'Texture Class'
+texture: class given by database,sandy clay loam,226,Metadata 'Texture Class'
+texture: class given by database,clay loam,514,Metadata 'Texture Class'
+texture: class given by database,silty clay loam,253,Metadata 'Texture Class'
+texture: class given by database,sandy clay,0,Metadata 'Texture Class'
+texture: class given by database,silty clay,131,Metadata 'Texture Class'
+texture: class given by database,clay,352,Metadata 'Texture Class'
+texture: class given by database,unclassified,0,Metadata 'Texture Class'
+texture: agreement,both computed and database class available,3806,
+texture: agreement,computed == database class,3787,
+texture: agreement,database class present but fractions missing,0,
+flagged ranges,"curves 1211-1420 (water repellency, ESSD Sect. 3.7)",210,curve id in range (inclusive)
+flagged ranges,"curves 1211-1420 (water repellency, ESSD Sect. 3.7) with >=1 point",210,
+flagged ranges,"curves 3746-3833 (possible macropore flow, ESSD Sect. 3.7)",88,curve id in range (inclusive)
+flagged ranges,"curves 3746-3833 (possible macropore flow, ESSD Sect. 3.7) with >=1 point",88,
+quality,curves with 0 points,0,no row with both T and I
+quality,curves with fewer than 5 points,30,"n_points < 5 (points = rows with both T and I, including a (0,0) start row)"
+quality,curves with I decreasing at least once,556,any I[k+1] < I[k] in row order
+quality,curves with I unchanged at least once,759,any I[k+1] == I[k] (plateau)
+quality,curves non-increasing in I (decrease OR plateau),898,union of the two rows above
+quality,curves with time not strictly increasing,54,any T[k+1] <= T[k]
+quality,curves with rows having T but no I,0,
+quality,curves with rows having I but no T,10,
+quality,"curves not starting at (0,0)",141,first point has T != 0 or I != 0 (curves with points only)
+quality,curves with tension values,1543,any non-empty Tension_cm cell
+quality,fewer than 5 points OR I decreasing,586,union
+locations,location blocks (Locations rows with a From code),161,
+locations,curves linked to a location block,5022,curve id inside a From-To range
+locations,curves in single-site blocks with numeric lat/lon,4192,
+locations,curves in multi-site blocks (site per curve unknown),801,

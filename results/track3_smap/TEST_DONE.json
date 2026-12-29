@@ -1,0 +1,20 @@
+{
+ "finished": "2026-12-13T11:37:27.456228",
+ "command": "`.venv-track3\\python.exe -m src.track3_smap.run_all --stage test`",
+ "n_test_cells": 6750,
+ "settings": {
+  "runs": [
+   "primary",
+   "no_gap_limit",
+   "ignore_flag",
+   "pm",
+   "shellito"
+  ],
+  "n_days_period": 4273,
+  "strip_rows": 24,
+  "shellito_end": "2026-10-31",
+  "seed": 42,
+  "split_sha256": "6df312142e17840c1a24b0c7fcc50a4e3dd8d3557538939ae23f12241746a401",
+  "drydown_code_sha256": "2febe38f828562921269ba052154a569f7a278fd22f8e0e96da0f90c2f4a7f56"
+ }
+}

@@ -1,0 +1,5 @@
+video,soil,status,confidence,evidence,source
+soil-test-1,Loamy soil,inferred,low-medium,"by elimination; brown (L* 19.4, hue 64 deg) and the slowest tube (front at bottom 229.5 s, S 0.172)","user message 14 Dec 2026 (after the blind analysis); checked against results/pilot_videos/pilot_results.csv"
+soil-test-2,Sandy soil,inferred,low-medium,"lighter and yellower of the two light soils (L* 24.1 vs 19.4; hue 75 vs 64 deg) and the faster of the two (153.2 vs 229.5 s; S 0.232 vs 0.172)","user message 14 Dec 2026 (after the blind analysis); checked against results/pilot_videos/pilot_results.csv"
+soil-test-3,Red soil,confirmed,confirmed,"source known for certain (user)","user message 14 Dec 2026 (after the blind analysis)"
+soil-test-4,Black soil,inferred,medium,"clearly the darkest of the remaining three (dry L* 9.9 vs 19.4 and 24.1); background patch L* similar in all videos (53.0-58.3), so not mainly exposure","user message 14 Dec 2026 (after the blind analysis); checked against results/pilot_videos/pilot_results.csv"

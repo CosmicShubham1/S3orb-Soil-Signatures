@@ -1,0 +1,23 @@
+step,removed,remaining
+start,0,5023
+fail_C1_method,893,4130
+fail_C2_flagged_range,298,3832
+fail_C3_min_points,24,3808
+fail_C4_monotonic,567,3241
+remaining in group 1-D,0,813
+remaining in group 1-D with texture label (C5),0,638
+remaining in group 3-D,0,2428
+remaining in group 3-D with texture label (C5),0,1701
+remaining in group 1-D with Db,0,437
+remaining in group 1-D with OC,0,470
+remaining in group 1-D with WC_i,0,95
+remaining in group 1-D: location blocks,0,60
+remaining in group 3-D with Db,0,1679
+remaining in group 3-D with OC,0,1562
+remaining in group 3-D with WC_i,0,969
+remaining in group 3-D: location blocks,0,69
+sensitivity set (C2 relaxed),0,3539
+failing fail_C1_method (any order),893,0
+failing fail_C2_flagged_range (any order),298,0
+failing fail_C3_min_points (any order),30,0
+failing fail_C4_monotonic (any order),586,0

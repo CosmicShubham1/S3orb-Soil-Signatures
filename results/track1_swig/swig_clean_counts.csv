@@ -1,0 +1,23 @@
+group,texture_label,n_curves
+1-D,clay,136
+1-D,clay loam,128
+1-D,loam,81
+1-D,loamy sand,21
+1-D,no label,175
+1-D,sand,8
+1-D,sandy clay loam,34
+1-D,sandy loam,83
+1-D,silt loam,97
+1-D,silty clay,25
+1-D,silty clay loam,25
+3-D,clay,66
+3-D,clay loam,275
+3-D,loam,282
+3-D,loamy sand,47
+3-D,no label,727
+3-D,sand,55
+3-D,sandy clay loam,148
+3-D,sandy loam,311
+3-D,silt loam,253
+3-D,silty clay,69
+3-D,silty clay loam,195
